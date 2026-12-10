@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M6Meteooo</title>
+
+<style>
+* {
+    margin: 0;
+    background-color: #e5e5e5;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    /* place-items: center; */
+}
+
+p#title {
+
+    font-size: 100px;
+
+    grid-column: 2;
+    grid-row: 1;
+
+    margin-top: 50px;
+
+    display: flex;
+    justify-content: center;
+    align-content: center;
+}
+
+form {
+    background-color: #afafaf;
+    
+    max-width: 500px;
+    width: 25%;
+    min-width: 50px;
+
+    max-height: 500px;
+    height: 15%;
+    min-height: 50px;
+
+    padding: 20px;
+
+    position: fixed;
+    inset:0px;
+    margin:auto;
+    
+
+    border-radius: 30px;
+    box-shadow:  0 0 15px rgb(0, 0, 0);
+
+    label {
+        background-color: inherit;
+        justify-content: center;
+        
+    }
+
+}
+
+</style>
+
+</head>
+<body>
+
+    <p id="title">M6Meteooo</p>
+
+
+    <form id="form" action="http://localhost:5000/result" method="post">
+        <label>Ville</label> <input type="text" name="town" placeholder="ex. : Paris">
+        <input type="submit" name="submit_button" value="envoyer">
+    </form>
+<script>
+
+var input_txt = document.getElementsByTagName("input")[0];
+
+const form = document.getElementById("form");
+
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const town = input_txt.value;
+
+    if (town === "") {
+        alert("Erreur: vous devez saisir un nom de ville");
+    }
+
+    form.submit();
+})
+
+</script>
+</body>
+
+</html> 
