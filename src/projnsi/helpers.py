@@ -4,6 +4,13 @@ import requests
 
 
 def get_weather_info_dict(deepl_client, data, language):
+    """
+        Cette fonction est appelée une fois qu'on a recu les données de
+        la requete API si elle a reussit,
+        elle formatte les données utlisées par la page /result
+        et les retourne sous forme de dictionnaire
+    """
+
     main = data["main"]
     weather = data["weather"][0]
     sys = data["sys"]

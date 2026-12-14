@@ -1,15 +1,14 @@
 /*---------Le fond d'ecran de la mort qui tue-----------*/
-/*--------------Merci les tutos youtubes----------------*/
+/*--------------Merci les tutos youtube-----------------*/
 
 /*
-Note: j'ai quand meme utilsé mon cerveau, 
-essayé de comprendre et j'ai un peu modifié à ma sauce
+    Note: j'ai quand meme utilsé mon cerveau, 
+    essayé de comprendre et j'ai un peu modifié à ma sauce
 */
 
 
 
-
-
+/*blb ne veut absolument rien dire ca sonne bien */
 .blb-outer-container {
     position: fixed;
     height: 100%;
