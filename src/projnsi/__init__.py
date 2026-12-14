@@ -37,25 +37,31 @@ def result_css():
     resp.headers['Content-type'] = 'text/css'
     return resp
 
+def get_form_data(form):
+
+	town = form["town"]
+	language = form["lang"]
+	return (town, language)
+
+
+def get_OWMApi_data(town):
+
+    OWM_URL = f"https://api.openweathermap.org/data/2.5/weather?q={town}&units=metric&appid={getenv('OWN_KEY')}"
+
+    response = requests.get(OWM_URL)
+
+    data =  response.json()
+
+    return data
 
 
 @app.route("/result", methods=["POST"])
 def result():
 
 
-    form_res = request.form 
-    town = form_res["town"]
-    language = form_res["lang"]
-    print(language, flush=True)
+    town, language = get_form_data(request.form)
 
-    OWM_URL = f"https://api.openweathermap.org/data/2.5/weather?q={town}&units=metric&appid={getenv('OWN_KEY')}"
-
-    response = requests.get(OWM_URL)
-
-    data = response.json()
-
-    print(data, flush=True)
-
+    data = get_OWMApi_data(town)
 
     if int(data["cod"]) < 200 or int(data["cod"]) >= 300:
         return redirect(url_for("error", err_code=data["cod"], msg=data["message"], lang=language))
