@@ -124,6 +124,18 @@ wheels = [
 ]
 
 [[package]]
+name = "deepl"
+version = "2.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "requests" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/fe/53/d98665eb97e8a5c1a4be40e5e96dfe3c2d82bf7e057796e709b2eedb7cc9/deepl-2.1.0.tar.gz", hash = "sha256:35bb04d76da2beb6a2bf084a9601ab49c7567729b3bd1faf592472508cf5a530", size = 118098, upload-time = "2026-12-11T16:51:52.047Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4a/8e/1f81009c585227eb78ce21b3a1f7ed0d92025fd15120cdf81290a48f1762/deepl-2.1.0-py3-none-any.whl", hash = "sha256:2dded6f2b722f0b86fd86495c108356066d51c87759865149339c682558db322", size = 99991, upload-time = "2026-12-11T16:51:50.44Z" },
+]
+
+[[package]]
 name = "dotenv"
 version = "0.9.9"
 source = { registry = "https://pypi.org/simple" }
@@ -264,6 +276,7 @@ name = "projnsi"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "deepl" },
     { name = "dotenv" },
     { name = "flask" },
     { name = "requests" },
@@ -271,6 +284,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "deepl", specifier = ">=2.1.0" },
     { name = "dotenv", specifier = ">=0.9.9" },
     { name = "flask", specifier = ">=3.1.3" },
     { name = "requests", specifier = ">=2.34.2" },

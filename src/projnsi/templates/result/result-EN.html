@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M6Meteooo</title>
+
+    <link rel="stylesheet" type="text/css" href="{{url_for('result_css')}}">
+
+</head>
+<body>
+    
+    <p id="title">M6Meteooo</p>
+
+    <div class="container">
+
+        <img src="{{weather_img}}" alt="cool weather img" id="weather-img">
+
+
+        <p>minimal temperature of the day: {{min_temp}}°C</p>
+        <p>maximal temperature of the day: {{max_temp}}°C</p>
+
+        <p>wind: {{wind_speed}} km/h, direction {{wind_direction}}</p>
+        
+        <p>it's {{temp}}°C ({{desc}}) at {{town}} at the moment, feels like {{feels_like}}°C</p>
+        <p><span id="sunrise">{{sunrise_ts}}</span> <span id="sunset">{{sunset_ts}}</span></p>
+
+        <hr>
+
+        <a href="{{url_for('home')}}" rel="home">Go back to the main page</a>
+
+    </div>
+
+<script>
+
+const span_sunset = document.getElementById("sunset");
+const span_sunrise = document.getElementById("sunrise")
+
+const load_time = new Date();
+
+const span_sunrise_num = Number(span_sunrise.textContent)
+const span_sunset_num = Number(span_sunset.textContent)
+
+const sunrise_date = new Date(span_sunrise_num * 1000)
+const sunset_date = new Date(span_sunset_num * 1000)
+
+const sunrise_hour = sunrise_date.toLocaleTimeString("en-EN", {
+    hour:"2-digit",
+    minute: "2-digit"
+}) 
+
+
+const sunset_hour = sunset_date.toLocaleTimeString("en-EN", {
+    hour: "2-digit",
+    minute: "2-digit"
+});
+
+
+if (load_time.getTime() >= sunrise_date.getTime()) {   
+    span_sunrise.textContent = `the sun rose at ${sunrise_hour}`
+
+} else {
+    span_sunrise.textContent = `the sun will rise at ${sunrise_hour}`
+
+}
+
+
+if (load_time.getTime() >= sunset_date.getTime()) {   
+    // le soleil s'est deja couché
+    span_sunset.textContent = ` and has set at ${sunset_hour}`
+
+} else {
+    span_sunset.textContent = ` and will set at ${sunset_hour}`
+
+}
+
+
+</script>
+
+</body>
+</html>

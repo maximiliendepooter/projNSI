@@ -16,7 +16,6 @@ body {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     grid-template-rows: 1fr 1fr 1fr;
-    /* place-items: center; */
 }
 
 p#title {
@@ -44,7 +43,7 @@ form {
     height: 15%;
     min-height: 50px;
 
-    padding: 20px;
+    padding: 30px;
 
     position: fixed;
     inset:0px;
@@ -54,10 +53,18 @@ form {
     border-radius: 30px;
     box-shadow:  0 0 15px rgb(0, 0, 0);
 
+    display: flex;
+    flex-direction: column;
+
     label {
         background-color: inherit;
         justify-content: center;
         
+    }
+
+    input, select {
+        border-radius: 5px;
+        height: 40px;
     }
 
 }
@@ -71,8 +78,14 @@ form {
 
 
     <form id="form" action="http://localhost:5000/result" method="post">
-        <label>Ville</label> <input type="text" name="town" placeholder="ex. : Paris">
-        <input type="submit" name="submit_button" value="envoyer">
+        <label>Town</label> <input type="text" name="town" placeholder="ex. : Paris" required>
+        <label>Language</label> <select name="lang" id="language-selector" required>
+            <option value="FR">Français</option>
+            <option value="EN">English</option>
+            <option value="DE">Deutsch</option>
+            <option value="ES">Español</option>
+        </select>
+        <input type="submit" name="submit_button" value="send">
     </form>
 <script>
 
