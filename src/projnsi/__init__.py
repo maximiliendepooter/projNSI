@@ -54,6 +54,41 @@ def get_OWMApi_data(town):
 
     return data
 
+def make_weather__icon_img_url(icon):
+	return f"http://openweathermap.org/img/w/{icon}.png"
+
+def get_weather_info_dict(data, language):
+    main = data["main"]
+    weather = data["weather"][0]
+    sys = data["sys"]
+    wind = data["wind"]
+
+    return {
+
+	    "temp": main["temp"]
+	    "min_temp": main["temp_min"]
+	    "max_temp": main["temp_max"]
+	    "feels_like": main["feels_like"]
+
+	    "desc": translate_desc(weather["description"], language)
+
+	    "weather_img": make_weather__icon_img_url(weather["icon"])
+
+	    "wind_speed": wind["speed"]
+	    "wind_degs": wind["deg"]
+
+	    # _ts c'est pour timestamp
+	    "sunset_ts": sys["sunset"]
+	    "sunrise_ts": sys["sunrise"]
+
+    }
+
+
+def translate_desc(desc, language):
+    return deepl_client.translate_text(
+        desc, "EN", language
+    ) if language != "EN" else desc 
+
 
 @app.route("/result", methods=["POST"])
 def result():
@@ -66,51 +101,27 @@ def result():
     if int(data["cod"]) < 200 or int(data["cod"]) >= 300:
         return redirect(url_for("error", err_code=data["cod"], msg=data["message"], lang=language))
 
-    main = data["main"]
-    weather = data["weather"][0]
-    sys = data["sys"]
-    wind = data["wind"]
+
+    infos = get_weather_info_dict(data, language)
 
 
-    temp = main["temp"]
-    min_temp = main["temp_min"]
-    max_temp = main["temp_max"]
-    feels_like = main["feels_like"]
-
-    desc = weather["description"]
-
-    weather_img = f"http://openweathermap.org/img/w/{weather['icon']}.png"
-
-    wind_speed = wind["speed"]
-    wind_degs = wind["deg"]
-
-
-
-    translate_desc_result = deepl_client.translate_text(
-        desc, "EN", language
-        ) if language != "EN" else desc 
-
-    # _ts c'est pour timestamp
-    sunset_ts = sys["sunset"]
-    sunrise_ts = sys["sunrise"]
 
     result_file = f"result/result-{language}.html"
 
     return render_template(
         result_file,
         town=town,
-        min_temp=min_temp,
-        max_temp=max_temp,
-        temp=temp,
-        feels_like=feels_like,
-        desc=translate_desc_result,
-        sunrise_ts=sunrise_ts,
-        sunset_ts=sunset_ts,
-        weather_img=weather_img,
-        wind_speed=wind_speed,
-        wind_direction=helpers.get_wind_dir_from_deg(wind_degs)
+        min_temp=infos["min_temp"],
+        max_temp=infos["max_temp"],
+        temp=infos["temp"],
+        feels_like=infos["feels_like"],
+        desc=infos["desc"],
+        sunrise_ts=infos["sunrise_ts"],
+        sunset_ts=infos["sunset_ts"],
+        weather_img=infos["weather_img"],
+        wind_speed=infos["wind_speed"],
+        wind_direction=helpers.get_wind_dir_from_deg(infos[wind_degs])
     )
-
 
 def main() -> None:
     app.run(debug=True)
