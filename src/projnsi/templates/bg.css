@@ -1,0 +1,62 @@
+/*---------Le fond d'ecran de la mort qui tue-----------*/
+/*--------------Merci les tutos youtubes----------------*/
+
+/*
+Note: j'ai quand meme utilsé mon cerveau, 
+essayé de comprendre et j'ai un peu modifié à ma sauce
+*/
+
+
+
+
+
+.blb-outer-container {
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    z-index: 0;
+    inset:0;
+    margin:auto;
+
+    filter: blur(75px)
+}
+
+.blb-inner-container {
+    border-radius: 99999px;
+    position: absolute;
+
+    inset: 0;
+    margin: auto;
+    width: 100vw;
+    height: 100vh;
+
+    min-width: 1000px;
+    overflow: hidden;
+
+
+    transform: scale(0.6);
+}
+
+.blb {
+    position: absolute;
+
+    width: 100vw;
+    height: 100vh;
+    inset: 0;
+
+    margin: auto;
+    background: conic-gradient(from 0deg, #330072, #8C0DCE, #EC5F0A,     #F3B33E);
+
+    animation: spinBlb 8s linear infinite;
+}
+
+
+@keyframes spinBlb{
+    0% {
+        transform: rotate(0deg) scale(2);
+    }
+
+    100% {
+        transform: rotate(1turn) scale(2);
+    }
+}

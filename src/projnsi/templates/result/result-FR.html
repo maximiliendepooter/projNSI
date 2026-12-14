@@ -5,23 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>M6Meteooo</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{url_for('bg_css')}}">
     <link rel="stylesheet" type="text/css" href="{{url_for('result_css')}}">
 
 </head>
 <body>
 
+    <div class="blb-outer-container">
+        <div class="blb-inner-container">
+            <div class="blb"></div>
+        </div>
+    </div>
+
     <p id="title">M6Meteooo</p>
     <div class="container">
     
         <img src="{{weather_img}}" alt="cool weather img" id="weather-img">
-
+        <p id="desc">{{desc}}</p>
 
         <p>temperature min de la journee: {{min_temp}}°C</p>
         <p>temperature max de la journee: {{max_temp}}°C</p>
 
         <p>vent: {{wind_speed}} km/h, direction {{wind_direction}}</p>
         
-        <p>il fait {{temp}}°C ({{desc}}) à {{town}} en ce moment, ressentit {{feels_like}}°C</p>
+        <p>il fait {{temp}}°C à {{town}} en ce moment, ressentit {{feels_like}}°C</p>
         <p><span id="sunrise">{{sunrise_ts}}</span> <span id="sunset">{{sunset_ts}}</span></p>
 
         <hr>
@@ -32,23 +43,35 @@
 
 <script>
 
+/*
+    On recupere les timestamps des heures du coucher et de lever du soleil
+    pour les comparer avec l'heure actuelle du chargement de la page et changer 
+    le contenu du site en consequence
+*/
+
 const span_sunset = document.getElementById("sunset");
 const span_sunrise = document.getElementById("sunrise")
 
+
 const load_time = new Date();
 
+// on cast le type de String à Number pour pouvoir comparer
 const span_sunrise_num = Number(span_sunrise.textContent)
 const span_sunset_num = Number(span_sunset.textContent)
 
+// Javascript utilise des millisecondes hors je les envoie 
+// en utilisant des secondes, donc on multiplie par 1000
 const sunrise_date = new Date(span_sunrise_num * 1000)
 const sunset_date = new Date(span_sunset_num * 1000)
 
 
+// formate l'heure au format "HH:MM"
 const sunrise_hour = sunrise_date.toLocaleTimeString("fr-FR", {
     hour:"2-digit",
     minute: "2-digit"
 }) 
 
+// formate l'heure au format "HH:MM"
 const sunset_hour = sunset_date.toLocaleTimeString("fr-FR", {
     hour: "2-digit",
     minute: "2-digit"

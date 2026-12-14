@@ -4,87 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>M6Meteooo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
-<style>
-* {
-    margin: 0;
-    background-color: #e5e5e5;
-}
-body {
-    margin: 0;
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: 1fr 1fr 1fr;
-}
-
-p#title {
-
-    font-size: 100px;
-
-    grid-column: 2;
-    grid-row: 1;
-
-    margin-top: 50px;
-
-    display: flex;
-    justify-content: center;
-    align-content: center;
-}
-
-form {
-    background-color: #afafaf;
-    
-    max-width: 500px;
-    width: 25%;
-    min-width: 50px;
-
-    max-height: 500px;
-    height: 15%;
-    min-height: 50px;
-
-    padding: 30px;
-
-    position: fixed;
-    inset:0px;
-    margin:auto;
-    
-
-    border-radius: 30px;
-    box-shadow:  0 0 15px rgb(0, 0, 0);
-
-    display: flex;
-    flex-direction: column;
-
-    label {
-        background-color: inherit;
-        justify-content: center;
-        
-    }
-
-    input, select {
-        border-radius: 5px;
-        height: 40px;
-    }
-
-}
-
-</style>
+    <link rel="stylesheet" href="{{url_for('bg_css')}}">
+    <link rel="stylesheet" href="{{url_for('css')}}">
 
 </head>
 <body>
+
+    <div class="blb-outer-container">
+        <div class="blb-inner-container">
+            <div class="blb"></div>
+        </div>
+    </div>
 
     <p id="title">M6Meteooo</p>
 
 
     <form id="form" action="http://localhost:5000/result" method="post">
-        <label>Town</label> <input type="text" name="town" placeholder="ex. : Paris" required>
-        <label>Language</label> <select name="lang" id="language-selector" required>
-            <option value="FR">Français</option>
-            <option value="EN">English</option>
-            <option value="DE">Deutsch</option>
-            <option value="ES">Español</option>
-        </select>
+        <div class="towninput">
+            <label>Town</label> <input type="text" name="town" placeholder="ex. : Paris" required>
+        </div>
+
+        <hr>
+        
+        <div class="langinput">
+            <label>Language</label> <select name="lang" id="language-selector" required>
+                <option value="FR">Français</option>
+                <option value="EN">English</option>
+                <option value="DE">Deutsch</option>
+            </select>
+        </div>
         <input type="submit" name="submit_button" value="send">
     </form>
 <script>
