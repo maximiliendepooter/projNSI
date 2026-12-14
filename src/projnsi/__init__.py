@@ -26,7 +26,7 @@ def error(err_code, msg, lang):
 
     error = deepl_client.translate_text(error, "EN", lang) if lang != "EN" else error
 
-    msg = deepl_client.translate_text(msg, "EN", lang) if lang != "EN" else error
+    msg = deepl_client.translate_text(msg, "EN", lang) if lang != "EN" else msg
 
     return render_template("error.html", error=error, code=err_code, msg=msg)
 
