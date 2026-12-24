@@ -59,7 +59,7 @@ def bg_css():
         qui s'occupe du fond d'ecran animé, moins d'espace, plus facile a modifier,
         ca c'est benef
     """
-    resp = make_response(render_template("result/bg.css"))
+    resp = make_response(render_template("bg.css"))
     resp.headers['Content-type'] = 'text/css'
     return resp   
 
